@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Culture | Details</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    Court Culture
+                </a>
+
+                <button id="menuToggle" class="btn menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                    &#9776; Menu
+                </button>
+
+                <div class="nav-links" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="detail.html" aria-current="page">Details</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <button id="themeToggle"
+                    class="btn btn-solid theme-primary"
+                    aria-pressed="false">
+                    Dark Mode
+                </button>
+
+                <span class="badge" id="savedCount" aria-live="polite">
+                    Saved: 0
+                </span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+
+        <a href="index.html#catalogue">Back to Collection</a>
+
+        <h1 id="detailTitle">Sneaker Details</h1>
+
+        <p id="detailDescription" class="lead"></p>
+
+        <div class="row">
+
+            <section class="col-12 md:col-8">
+
+                <img id="detailImage"
+                     class="detail-image"
+                     alt="Basketball sneaker">
+
+                <h2>Overview</h2>
+
+                <p id="detailOverview"></p>
+
+                <button id="readMoreBtn"
+                    class="btn btn-solid theme-primary"
+                    aria-expanded="false"
+                    aria-controls="extraContent">
+                    Read More
+                </button>
+
+                <div id="extraContent" hidden>
+                    <p>
+                        When choosing basketball shoes, consider
+                        comfort, traction, support and your
+                        personal playing style. A comfortable
+                        fit can help you move confidently on the court.
+                    </p>
+                </div>
+
+                <h2 class="mt-4">Key Considerations</h2>
+
+                <ul>
+                    <li>Comfort and fit</li>
+                    <li>Traction and court grip</li>
+                    <li>Support and stability</li>
+                    <li>Personal playing preferences</li>
+                </ul>
+
+                <h2 class="mt-4">Frequently Asked Questions</h2>
+
+                <details class="faq-item">
+                    <summary>How should basketball shoes fit?</summary>
+                    <p>
+                        Basketball shoes should feel secure and
+                        comfortable without restricting movement.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How should I clean my sneakers?</summary>
+                    <p>
+                        Use a soft brush and a damp cloth.
+                        Allow the shoes to air dry.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I wear basketball shoes outdoors?</summary>
+                    <p>
+                        Outdoor courts may cause faster outsole wear.
+                        Consider the court surface when selecting shoes.
+                    </p>
+                </details>
+
+            </section>
+
+            <aside class="col-12 md:col-4">
+
+                <h2>Product Information</h2>
+
+                <div class="spec-grid">
+                    <strong>Brand</strong>
+                    <span id="detailBrand"></span>
+
+                    <strong>Category</strong>
+                    <span id="detailCategory"></span>
+
+                    <strong>Playing Style</strong>
+                    <span id="detailPlayStyle"></span>
+                </div>
+
+                <a href="contact.html"
+                   class="btn btn-solid theme-primary mt-4">
+                    Contact Us
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Court Culture</p>
+        <p>CCT360 Project 2</p>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

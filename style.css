@@ -1,0 +1,442 @@
+
+/* Design variables */
+:root {
+    --primary-color: #ff6b00;
+    --secondary-color: #141414;
+    --background-color: #f4f4f4;
+    --surface-color: #ffffff;
+    --text-color: #141414;
+    --border-color: #dddddd;
+    --muted-color: #555555;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+
+    --radius: 12px;
+
+    --bs-primary: #ff6b00;
+    --bs-primary-rgb: 255, 107, 0;
+}
+
+/* Dark mode variables */
+[data-bs-theme="dark"] {
+    --background-color: #141414;
+    --surface-color: #242424;
+    --text-color: #f4f4f4;
+    --border-color: #444444;
+    --muted-color: #cccccc;
+}
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+a {
+    color: var(--text-color);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Navigation */
+.navbar {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--spacing-md) 0;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-decoration-color: var(--primary-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+#savedCount {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    padding: 10px 14px;
+}
+
+/* Hide the mobile menu button on desktop */
+.navbar .menu-toggle {
+    display: none;
+}
+
+/* Hero section */
+.hero {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 72px 40px;
+    margin-top: var(--spacing-lg);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: #dddddd;
+    max-width: 600px;
+}
+
+.hero .hero-label {
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#catalogue {
+    scroll-margin-top: 20px;
+}
+
+/* Buttons */
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 18px;
+}
+
+.btn.btn-solid.theme-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #141414;
+}
+
+.btn.btn-solid.theme-primary:hover {
+    background-color: #e65f00;
+    border-color: #e65f00;
+    color: #141414;
+}
+
+.save-btn {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.save-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.save-btn.is-saved {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+[data-bs-theme="dark"] .save-btn.is-saved {
+    background-color: var(--primary-color);
+    color: #141414;
+}
+
+/* Product cards */
+.sneaker-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.sneaker-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sneaker-card .card-img-top {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 12px;
+}
+
+.sneaker-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sneaker-card .card-body > p:first-child {
+    color: var(--muted-color);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sneaker-card .card-title {
+    font-size: 21px;
+}
+
+.sneaker-card .card-text {
+    color: var(--muted-color);
+    margin-bottom: 24px;
+}
+
+/* Custom Flexbox layout */
+.card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: auto;
+}
+
+/* Detail page */
+.detail-image {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: var(--radius);
+    margin: 24px 0;
+    padding: 24px;
+}
+
+#extraContent {
+    margin-top: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Custom CSS Grid layout */
+.spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    background-color: var(--surface-color);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.faq-item {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.faq-item p {
+    margin-top: 12px;
+}
+
+/* Contact page */
+.contact-section {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: var(--surface-color);
+    padding: 32px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+#charCount {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+#formFeedback {
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+/* Footer - custom Flexbox */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    padding: 24px 40px;
+    margin-top: 40px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Accessible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Mobile responsive styling */
+@media (max-width: 767px) {
+
+    .hero {
+        padding: 40px 24px;
+    }
+
+    .navbar .container {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .navbar .menu-toggle {
+        display: inline-flex;
+        background-color: var(--primary-color);
+        color: #141414;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 16px;
+        background-color: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px;
+    }
+
+    .sneaker-card .card-img-top {
+        height: 220px;
+    }
+
+    .contact-section {
+        padding: 20px;
+    }
+
+    .spec-grid {
+        padding: 16px;
+    }
+
+    aside {
+        margin-top: 24px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sneaker-card {
+        transition: none;
+    }
+
+    .sneaker-card:hover {
+        transform: none;
+    }
+}

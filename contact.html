@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Culture | Contact</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    Court Culture
+                </a>
+
+                <button id="menuToggle" class="btn menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                    &#9776; Menu
+                </button>
+
+                <div class="nav-links" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="detail.html">Details</a>
+                    <a href="contact.html" aria-current="page">Contact</a>
+                </div>
+
+                <button id="themeToggle"
+                    class="btn btn-solid theme-primary"
+                    aria-pressed="false">
+                    Dark Mode
+                </button>
+
+                <span class="badge" id="savedCount" aria-live="polite">
+                    Saved: 0
+                </span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+
+        <section class="contact-section">
+
+            <h1>Contact Us</h1>
+
+            <p class="lead">
+                Have a question about basketball sneakers?
+                We would love to hear from you.
+            </p>
+
+            <form id="contactForm">
+
+                <div class="row">
+
+                    <div class="col-12 md:col-6 mb-3">
+                        <label for="firstName" class="form-label">
+                            First Name
+                        </label>
+
+                        <input type="text" id="firstName"
+                            name="firstName"
+                            class="form-control" required>
+                    </div>
+
+                    <div class="col-12 md:col-6 mb-3">
+                        <label for="lastName" class="form-label">
+                            Last Name
+                        </label>
+
+                        <input type="text" id="lastName"
+                            name="lastName"
+                            class="form-control" required>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="email"
+                        name="email"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="topic" class="form-label">
+                        Topic
+                    </label>
+
+                    <select id="topic" name="topic"
+                        class="form-select" required>
+
+                        <option value="">Select a topic</option>
+                        <option value="product">Product Inquiry</option>
+                        <option value="recommendation">Shoe Recommendation</option>
+                        <option value="feedback">Website Feedback</option>
+                        <option value="other">Other</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="message" class="form-label">
+                        Message
+                    </label>
+
+                    <textarea id="message"
+                        name="message"
+                        class="form-control"
+                        rows="6"
+                        maxlength="500"
+                        aria-describedby="charCount"
+                        required></textarea>
+
+                    <p id="charCount">0 / 500 characters</p>
+                </div>
+
+                <div class="mb-3">
+                    <input type="checkbox" id="consent" required>
+
+                    <label for="consent">
+                        I agree to submit this demonstration inquiry.
+                    </label>
+                </div>
+
+                <button type="submit"
+                    class="btn btn-solid theme-primary">
+                    Send Message
+                </button>
+
+                <p id="formFeedback" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Court Culture</p>
+        <p>CCT360 Project 2</p>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
